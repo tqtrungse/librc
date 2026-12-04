@@ -4,9 +4,14 @@ version = "0.1.0"
 edition = "2024"
 license = "Apache-2.0"
 
+[features]
+# Enables the `librc-util` integration. The parker uses a local hint by default.
+default = []
+util = ["dep:librc-util"]
+
 [dependencies]
 cfg-if = "1.0.4"
-librc-util = { path = "../librc-util", version = "0.1.0" }
+librc-util = { workspace = true, optional = true }
 
 [target.'cfg(windows)'.dependencies.windows-sys]
 version = "0.101.0"

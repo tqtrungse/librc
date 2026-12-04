@@ -4,3 +4,6 @@ members = [
     "librc-util",
     "librc-parker",
 ]
+
+[workspace.dependencies]
+librc-util = { path = "librc-util", version = "0.1.0" }

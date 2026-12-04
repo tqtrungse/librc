@@ -21,7 +21,18 @@ use {
     windows_sys::Win32::System::Threading::{INFINITE, WakeByAddressAll, WakeByAddressSingle},
 };
 
+#[cfg(feature = "util")]
 use librc_util::unlikely;
+
+// The `librc-util` dependency is optional. Use the same hint when it is off.
+#[cfg(not(feature = "util"))]
+#[inline(always)]
+fn unlikely(value: bool) -> bool {
+    if value {
+        core::hint::cold_path();
+    }
+    value
+}
 
 #[cfg(unix)]
 use crate::util::errno;
