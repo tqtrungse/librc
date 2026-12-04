@@ -1,0 +1,25 @@
+[package]
+name = "librc-parker"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[dependencies]
+cfg-if = "1.0.4"
+librc-util = { path = "../librc-util", version = "0.1.0" }
+
+[target.'cfg(windows)'.dependencies.windows-sys]
+version = "0.101.0"
+features = [
+    "Win32_Foundation",
+    "Win32_System_Threading",
+    "Win32_System_LibraryLoader",
+    "Win32_System_WindowsProgramming",
+]
+
+[target.'cfg(any(unix, target_os = "teeos"))'.dependencies]
+libc = "0.2.180"
+
+[lints.rust]
+# The `librc_parker_force_pthread` cfg selects the pthread backend for tests.
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(librc_parker_force_pthread)"] }
