@@ -1,0 +1,52 @@
+version: '3'
+
+tasks:
+  fmt:
+    desc: Fail if a file in the crate is not formatted with rustfmt
+    dir: '{{.ROOT_DIR}}'
+    cmds:
+      - cargo fmt -p {{.PACKAGE}} --check
+
+  fmt:fix:
+    desc: Format the crate with rustfmt
+    dir: '{{.ROOT_DIR}}'
+    cmds:
+      - cargo fmt -p {{.PACKAGE}}
+
+  lint:
+    desc: Run clippy on the crate and fail on a warning
+    dir: '{{.ROOT_DIR}}'
+    cmds:
+      - cargo clippy -p {{.PACKAGE}} --all-targets -- -D warnings
+
+  check:
+    desc: Type-check the crate
+    dir: '{{.ROOT_DIR}}'
+    cmds:
+      - cargo check -p {{.PACKAGE}} --all-targets
+
+  test:
+    desc: Run the crate tests
+    dir: '{{.ROOT_DIR}}'
+    cmds:
+      - cargo test -p {{.PACKAGE}}
+
+  build:
+    desc: Build the crate
+    dir: '{{.ROOT_DIR}}'
+    cmds:
+      - cargo build -p {{.PACKAGE}}
+
+  doc:
+    desc: Build the crate documentation
+    dir: '{{.ROOT_DIR}}'
+    cmds:
+      - cargo doc -p {{.PACKAGE}} --no-deps
+
+  all:
+    desc: Run fmt, lint, test, and build for the crate
+    cmds:
+      - task: fmt
+      - task: lint
+      - task: test
+      - task: build

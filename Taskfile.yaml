@@ -1,0 +1,66 @@
+version: '3'
+
+includes:
+  librc-util:
+    taskfile: ./Taskfile.crate.yaml
+    vars:
+      PACKAGE: librc-util
+
+  librc-parker:
+    taskfile: ./Taskfile.crate.yaml
+    vars:
+      PACKAGE: librc-parker
+
+tasks:
+  default:
+    cmds:
+      - task --list
+    silent: true
+
+  fmt:
+    desc: Fail if a file is not formatted with rustfmt
+    cmds:
+      - cargo fmt --all --check
+
+  fmt:fix:
+    desc: Format all files with rustfmt
+    cmds:
+      - cargo fmt --all
+
+  lint:
+    desc: Run clippy on the workspace and fail on a warning
+    cmds:
+      - cargo clippy --workspace --all-targets -- -D warnings
+
+  check:
+    desc: Type-check the workspace
+    cmds:
+      - cargo check --workspace --all-targets
+
+  test:
+    desc: Run the workspace tests
+    cmds:
+      - cargo test --workspace
+
+  build:
+    desc: Build the workspace
+    cmds:
+      - cargo build --workspace
+
+  doc:
+    desc: Build the workspace documentation
+    cmds:
+      - cargo doc --workspace --no-deps
+
+  clean:
+    desc: Remove the build artifacts
+    cmds:
+      - cargo clean
+
+  all:
+    desc: Run fmt, lint, test, and build for the workspace
+    cmds:
+      - task: fmt
+      - task: lint
+      - task: test
+      - task: build
